@@ -1,0 +1,127 @@
+@font-face { font-family: "Inter"; src: url("../recursos/Inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Mr De Haviland"; src: url("../recursos/MrDeHaviland-Regular.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --preto: #050405;
+  --grafite-900: #0e0c0e;
+  --grafite-800: #161316;
+  --grafite-700: #211d21;
+  --grafite-600: #342e34;
+  --grafite-500: #7b727b;
+  --prata-300: #b3abb3;
+  --prata-200: #d3ced3;
+  --prata-100: #f1eef1;
+  --rosa-claro: #ffc4e8;
+  --rosa: #ff8fd2;
+  /* Faixas de claro e escuro imitam a luz batendo no metal. Mesmos valores do Panthera Roar. */
+  --metal-barra: linear-gradient(100deg, #3d0a2c 0%, #8a1560 22%, #c93d97 44%, #f08fcb 52%, #c32f8e 60%, #7d1257 80%, #340824 100%);
+  --metal-botao: linear-gradient(180deg, #d0348f 0%, #b5177a 48%, #960e63 52%, #a6146f 100%);
+  --metal-fino: linear-gradient(90deg, #a81a78, #ffb3e0 45%, #ff5fbd 60%, #a81a78);
+  --metal-texto: linear-gradient(100deg, #ff8fd2 0%, #ffe3f4 38%, #ff6cc6 62%, #ffc4e8 100%);
+  --metal-prata: linear-gradient(180deg, #3a343a 0%, #2a252a 48%, #211d21 52%, #2a252a 100%);
+  --raio: 6px;
+  --barra: 60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--barra) + 16px); }
+body { margin: 0; background: var(--preto); color: var(--prata-200); font: 400 16px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, .h3 { margin: 0; color: var(--prata-100); line-height: 1.2; text-wrap: balance; }
+h1 { width: fit-content; background: var(--metal-texto); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 700; letter-spacing: -.02em; padding-bottom: .1em; }
+h1:focus { outline: none; }
+h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
+h3, .h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--rosa); text-underline-offset: 3px; }
+a:hover { color: var(--rosa-claro); }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+.icone { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 10px 16px; border: 0; border-radius: var(--raio); background: var(--prata-100); color: #000; font: inherit; transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+/* Barra superior */
+.barra-metal { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 12px; height: var(--barra); padding: 0 20px; border-bottom: 1px solid #ffb3e0; background: var(--metal-barra); box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 1px 12px rgb(255 31 168 / 22%); }
+.logotipo { display: flex; flex: none; align-items: center; gap: 10px; padding: 3px 12px 3px 3px; border-radius: var(--raio); background: rgb(5 4 5 / 78%); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.logotipo:hover { color: #fff; }
+.logotipo img { width: 36px; height: 36px; border-radius: 4px; }
+.busca { display: flex; min-width: 0; width: min(380px, 100%); margin-left: auto; border: 1px solid rgb(255 255 255 / 25%); border-radius: var(--raio); background: rgb(5 4 5 / 85%); }
+.busca:focus-within { border-color: #fff; }
+.busca input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 0; background: none; color: #fff; font: inherit; }
+.busca input:focus-visible { outline: none; }
+.busca input::placeholder { color: var(--prata-300); }
+.barra-metal .botao-icone { color: #fff; }
+.botao-icone.abrir-menu { display: none; background: rgb(5 4 5 / 78%); }
+
+/* Estrutura */
+.corpo { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+.menu { position: sticky; top: var(--barra); align-self: start; height: calc(100dvh - var(--barra)); padding: 12px; overflow-y: auto; border-right: 1px solid var(--grafite-700); background: var(--grafite-900); }
+.menu ul { list-style: none; }
+.menu-grupo { padding: 14px 12px 4px; color: var(--prata-300); font-size: .8rem; }
+.menu-item { position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: var(--raio); color: var(--prata-200); font-size: .925rem; text-decoration: none; }
+.menu-item:hover { background: var(--grafite-700); color: var(--prata-100); }
+.menu-item[aria-current="page"] { background: linear-gradient(90deg, rgb(214 19 138 / 30%), rgb(214 19 138 / 6%)); color: #ffd1ec; font-weight: 500; }
+.menu-item[aria-current="page"]::before { position: absolute; top: 7px; bottom: 7px; left: 0; width: 3px; border-radius: 2px; background: linear-gradient(180deg, #ffd1ec, #ff5fbd 50%, #a81a78); content: ""; }
+.palco { display: flex; flex-direction: column; min-height: calc(100dvh - var(--barra)); min-width: 0; }
+main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 36px 32px 56px; }
+main > * { animation: chegar .28s ease-out; }
+@keyframes chegar { from { opacity: 0; transform: translateY(6px); } }
+
+/* Assinatura, com o mesmo tratamento do Panthera Roar */
+.assinatura { color: var(--prata-300); font-size: .75rem; }
+.assinatura b { display: block; background: var(--metal-texto); background-clip: text; -webkit-background-clip: text; color: transparent; font-family: "Mr De Haviland", cursive; font-size: 1.9rem; font-weight: 400; line-height: 1.1; }
+.assinatura-menu { padding: 24px 12px 8px; }
+.rodape { padding: 20px; border-top: 1px solid var(--grafite-700); }
+.assinatura-centro { text-align: center; }
+.assinatura-centro b { font-size: 2.3rem; }
+
+/* Botões e campos */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 16px; border: 1px solid var(--grafite-500); border-radius: var(--raio); background: var(--metal-prata); box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%); color: var(--prata-100); font: inherit; font-size: .925rem; font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; transition: filter .15s, border-color .15s; }
+.botao:hover { border-color: var(--prata-300); color: #fff; filter: brightness(1.15); }
+.botao.principal { border-color: #e873bd; background: var(--metal-botao); box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%), 0 1px 2px rgb(0 0 0 / 40%); color: #fff; }
+.botao.discreto { border-color: transparent; background: none; box-shadow: none; color: var(--prata-200); text-decoration: underline; text-decoration-color: var(--grafite-500); text-underline-offset: 4px; }
+.botao.discreto[aria-pressed="true"] { color: var(--rosa-claro); text-decoration-color: var(--rosa); }
+.botao .icone { width: 18px; height: 18px; }
+.botao-icone { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: none; padding: 0; border: 0; border-radius: var(--raio); background: none; color: var(--prata-300); cursor: pointer; }
+.botao-icone:hover { color: #fff; }
+.favorita[aria-pressed="true"] { color: var(--rosa); }
+.favorita[aria-pressed="true"] .icone { fill: currentColor; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.campo { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.campo label { color: var(--prata-200); font-size: .875rem; font-weight: 500; }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--grafite-500); border-radius: var(--raio); background: var(--grafite-900); color: var(--prata-100); font: inherit; font-size: 1rem; }
+.campo textarea { resize: vertical; }
+.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--prata-300); }
+.campo [aria-invalid="true"] { border-color: #ff9b8a; }
+.ajuda { color: var(--prata-300); font-size: .825rem; line-height: 1.45; }
+.erro { color: #ffb3a6; font-size: .825rem; }
+.erro:empty { display: none; }
+.marcador { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: #e0459f; cursor: pointer; }
+progress { width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--grafite-600); overflow: hidden; appearance: none; }
+progress::-webkit-progress-bar { background: var(--grafite-600); }
+progress::-webkit-progress-value { background: var(--metal-fino); transition: width .3s; }
+progress::-moz-progress-bar { background: var(--metal-fino); }
+.aviso-flutuante { position: fixed; z-index: 40; right: 20px; bottom: 20px; left: 20px; width: fit-content; max-width: min(440px, calc(100% - 40px)); margin-left: auto; padding: 12px 18px; border: 1px solid #e873bd; border-radius: var(--raio); background: var(--grafite-800); color: #fff; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.aviso-flutuante[data-visivel] { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .corpo { grid-template-columns: minmax(0, 1fr); }
+  .botao-icone.abrir-menu { display: inline-grid; }
+  .menu { position: fixed; z-index: 15; inset: var(--barra) 0 0; display: none; height: auto; border: 0; }
+  .menu-aberto { overflow: hidden; }
+  .menu-aberto .menu { display: block; }
+  .menu-item { min-height: 46px; font-size: 1rem; }
+  .barra-metal { gap: 8px; padding: 0 12px; }
+  main { padding: 24px 16px 48px; }
+}
+@media (max-width: 560px) {
+  .logotipo { padding-right: 3px; }
+  .logotipo span { display: none; }
+  .busca { flex: 1; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { h1, .assinatura b { background: none; color: CanvasText; } }
