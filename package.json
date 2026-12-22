@@ -1,0 +1,29 @@
+{
+  "name": "be-safe-academy-guia-do-freela",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guia independente e gratuito para trabalhar como freelancer em TI e cibersegurança.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "tipos": "tsc --noEmit",
+    "test": "vitest run",
+    "test:navegador": "playwright test",
+    "links": "node scripts/verificar-links.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
