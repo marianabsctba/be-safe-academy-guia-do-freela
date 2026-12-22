@@ -1,0 +1,42 @@
+[
+  {
+    "id": "servidores-ecommerce",
+    "titulo": "Especialista em segurança de servidores e e-commerce",
+    "plataforma": "Upwork",
+    "remuneracao": "US$ 30 a US$ 40 por hora",
+    "url": "https://www.upwork.com/freelance-jobs/apply/Cybersecurity-Specialist-for-Servers-Online-Shops-Driven-Threats-Long-Term_~022132771243980885869/",
+    "encontradaEm": "2026-12-22",
+    "especialidades": ["blue", "suporte"],
+    "link": "bloqueado"
+  },
+  {
+    "id": "revisao-pentest-web-api-ia",
+    "titulo": "Revisão independente de pentest Web, API e IA",
+    "plataforma": "Upwork",
+    "remuneracao": "US$ 45 a US$ 160 por hora",
+    "url": "https://www.upwork.com/freelance-jobs/apply/Independent-Security-Reviewer-Web-API-Application-Pentest_~022125609109917545645/",
+    "encontradaEm": "2026-12-22",
+    "especialidades": ["red"],
+    "link": "bloqueado"
+  },
+  {
+    "id": "analista-soc-siem-vm-iam",
+    "titulo": "Analista de cibersegurança: SOC, SIEM, VM e IAM",
+    "plataforma": "Upwork",
+    "remuneracao": "Por hora, sem valor informado",
+    "url": "https://www.upwork.com/freelance-jobs/apply/Cybersecurity-Analyst_~022130235716181277269/",
+    "encontradaEm": "2026-12-22",
+    "especialidades": ["blue"],
+    "link": "bloqueado"
+  },
+  {
+    "id": "administrador-redes-servidores",
+    "titulo": "Administrador de redes e servidores",
+    "plataforma": "Upwork",
+    "remuneracao": "US$ 3.000 por projeto",
+    "url": "https://www.upwork.com/freelance-jobs/apply/Network-Server-Administrator-with-Customer-Support-Tool-Implementation_~022134554602535963070/",
+    "encontradaEm": "2026-12-22",
+    "especialidades": ["redes", "suporte"],
+    "link": "bloqueado"
+  }
+]
