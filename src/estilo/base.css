@@ -111,7 +111,7 @@ progress::-moz-progress-bar { background: var(--metal-fino); }
 @media (max-width: 900px) {
   .corpo { grid-template-columns: minmax(0, 1fr); }
   .botao-icone.abrir-menu { display: inline-grid; }
-  .menu { position: fixed; z-index: 15; inset: var(--barra) 0 0; display: none; height: auto; border: 0; }
+  .menu { position: fixed; z-index: 15; inset: var(--barra) 0 0; display: none; align-self: stretch; height: auto; border: 0; }
   .menu-aberto { overflow: hidden; }
   .menu-aberto .menu { display: block; }
   .menu-item { min-height: 46px; font-size: 1rem; }

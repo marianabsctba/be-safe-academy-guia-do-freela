@@ -141,7 +141,12 @@ test("menu do celular abre, navega e fecha com Escape", async ({ page, isMobile 
   const botao = page.getByRole("button", { name: "Menu" });
   expect((await page.locator(".logotipo img").boundingBox())!.width).toBe(36);
   await botao.click();
-  await expect(page.getByText("Começar", { exact: true })).toBeInViewport({ ratio: 1 });
+  // O menu começa abaixo da barra, cabe na tela e rola até a assinatura.
+  const caixa = (await page.locator("#menu").boundingBox())!;
+  expect(caixa.y).toBe(60);
+  expect(caixa.y + caixa.height).toBeLessThanOrEqual(812);
+  await page.locator("#menu .assinatura").scrollIntoViewIfNeeded();
+  await expect(page.locator("#menu .assinatura")).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("Escape");
   await expect(page.locator("#menu")).toBeHidden();
   await botao.click();
